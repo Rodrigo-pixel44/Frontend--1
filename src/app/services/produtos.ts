@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, EMPTY, map, Observable } from 'rxjs';
 import { IProduto } from '../Model/IProduto.model';
 import { ToastrService } from 'ngx-toastr';
+import { EMPTY_OBSERVER } from 'rxjs/internal/Subscriber';
 
 @Injectable({
   providedIn: 'root',
@@ -16,12 +17,40 @@ export class Produtos {
  //constructor(private http: HttpClient) ()
 
  buscarTodos(): Observable<IProduto[]> {
-    return this.http.get<IProduto[]>(this.URL);
+    return this.http.get<IProduto[]>(this.URL).pipe(
+      map(retorno => retorno),
+      catchError(erro => this.exibirErro(erro))
+    );
 
  }
 
-exibirErro(): void {
+  buscarPorId(id: number): Observable<IProduto[]> {
+    return this.http.get<IProduto>(`${this.URL}/${id}`).pipe(
+      map(retorno => retorno),
+      catchError(erro => this.exibirErro(erro))
+    );
 
+ }
+
+ cadastrar(produto: IProduto): Observable<IProduto> {
+    return this.http.post<IProduto[]>(this.URL, produto).pipe(
+      map(retorno => retorno),
+      catchError(erro => this.exibirErro(erro))
+    );
+ }
+
+
+ atualizar(produto: IProduto): Observable<IProduto> {
+    return this.http.put<IProduto>(`${this.URL}/${produto.id}`,produto).pipe(
+      map(retorno => retorno),
+      catchError(erro => this.exibirErro(erro))
+    );
+ }
+
+
+exibirErro(e: any): Observable<any> {
+  this.exibirMensagem('Erro!!!', "Não foi possivel realizar a operação",'toast-error');
+  return EMPTY;
 
 }
 

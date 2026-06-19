@@ -17,6 +17,7 @@ import { FormsModule } from '@angular/forms';
 import { SharedModule } from './shared/shared-module';
 import { provideHttpClient } from '@angular/common/http';
 import {provideToastr} from 'ngx-toastr';
+import { AtualizarProduto } from './components/produtos/atualizar-produto/atualizar-produto';
 
 registerLocaleData(localePt);
 
@@ -28,7 +29,8 @@ registerLocaleData(localePt);
     Footer,
     Home,
     ListarProdutos,
-    CadastrarProduto
+    CadastrarProduto,
+    AtualizarProduto
   ],
   imports: [
     BrowserModule,

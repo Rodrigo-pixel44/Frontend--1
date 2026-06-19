@@ -22,12 +22,21 @@
                 <td>{{prod.validade |date: 'shortDate'}}</td>
                 <td>{{prod.precoProduto | currency: 'BRL'}}</td>
                 <td>
-                    <button class="btn btn-warning">
+
+
+                    <button class="btn btn-warning"
+
+                     routerLink="/produtos/atualizar/{{prod.id}}">
+
+                     
+
                         <i class="fa-solid fa-pen-to-square"></i>
                     </button>
                     <button class="btn btn-danger ms-2">
                         <i class="fa-solid fa-trash"></i>
                     </button>
+
+
                 </td>
             </tr>
         } @empty {
